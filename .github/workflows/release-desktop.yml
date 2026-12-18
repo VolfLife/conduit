@@ -327,6 +327,8 @@ jobs:
           fi
           xcodebuild -version
           df -h / | tail -1
+      - name: Name what this Xcode's SDK leaves out
+        run: desktop/packaging/macos/apple_models.sh sdk-gaps --github
 
       # Only the third_party/ submodules: the pub workspace resolves the
       # mobile app's path dependencies too.

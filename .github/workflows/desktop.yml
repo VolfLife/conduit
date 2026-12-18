@@ -397,6 +397,8 @@ jobs:
           fi
           xcodebuild -version
           df -h / | tail -1
+      - name: Name what this Xcode's SDK leaves out
+        run: desktop/packaging/macos/apple_models.sh sdk-gaps --github
       # GPUI compiles its Metal shaders at build time. Xcode 26 ships the
       # Metal compiler as a separate component.
       - parallel:
@@ -505,6 +507,8 @@ jobs:
           fi
           xcodebuild -version
           df -h / | tail -1
+      - name: Name what this Xcode's SDK leaves out
+        run: desktop/packaging/macos/apple_models.sh sdk-gaps --github
       - parallel:
           - name: Fetch third_party submodules
             run: git submodule update --init --recursive --depth 1 third_party/katex third_party/mermaid
