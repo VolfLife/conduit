@@ -1,5 +1,5 @@
 name: conduit
-description: Open-source mobile client for Open-WebUI
+description: Open-source mobile client for custom AI providers
 version: 4.3.4+159
 publish_to: 'none'
 
@@ -208,7 +208,6 @@ flutter:
     - assets/flutter_tex.js
     - assets/flutter_tex.css
     - assets/vad/
-    - assets/server_plugins/openwebui_conduit_push.py.gz
 
 flutter_native_splash:
   # Splash background matches the light theme; `color_dark` handles dark mode.

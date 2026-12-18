@@ -10,11 +10,11 @@ The simulator does not run the notification service extension for
 `swift test --package-path ios/ConduitPushCore`.
 
 Debug builds seed the vectors' debug subscription (sid
-Y29uZHVpdC1kZWJ1Zy12MQ). Only the `test` and `hermes_waiting` cases are
-encrypted to it, so where the extension runs (a device), with push switched
-on, those two decrypt; every other case keeps the sid and key it was
-generated with and shows as the passive generic notification. See
-docs/push/PROTOCOL.md section 5 for the relay's APNs payload.
+Y29uZHVpdC1kZWJ1Zy12MQ). Only the `test` case is encrypted to it, so where
+the extension runs (a device), with push switched on, it decrypts; every
+other case keeps the sid and key it was generated with and shows as the
+passive generic notification. See docs/push/PROTOCOL.md section 5 for the
+relay's APNs payload.
 
 Standard library only.
 """

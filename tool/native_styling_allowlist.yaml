@@ -29,24 +29,6 @@ exceptions:
   - path: ios/ConduitScreens/Sources/ConduitScreens/ChatListScreen.swift
     match: 'systemFont(ofSize: SidebarMetrics.folderSymbol)'
     count: 1
-  - path: ios/ConduitScreens/Sources/ConduitScreens/HermesSessionsScreen.swift
-    match: 'color(0, alpha: 0x99 / 255)'
-    count: 1
-  - path: ios/ConduitScreens/Sources/ConduitScreens/HermesSessionsScreen.swift
-    match: 'color(0, alpha: 0xd9 / 255)'
-    count: 1
-  - path: ios/ConduitScreens/Sources/ConduitScreens/HermesSessionsScreen.swift
-    match: 'color(0xe8dcc3, alpha: 1)'
-    count: 1
-  - path: ios/ConduitScreens/Sources/ConduitScreens/HermesSessionsScreen.swift
-    match: 'color(0xffffff, alpha: 0xd9 / 255)'
-    count: 1
-  - path: ios/ConduitScreens/Sources/ConduitScreens/HermesSessionsScreen.swift
-    match: 'font(13, .semibold, .subheadline)'
-    count: 1
-  - path: ios/ConduitScreens/Sources/ConduitScreens/HermesSessionsScreen.swift
-    match: 'font(15, .regular, .subheadline)'
-    count: 3
   - path: ios/ConduitScreens/Sources/ConduitScreens/TranscriptMeasureScreen.swift
     match: 'monospacedSystemFont(ofSize: 10, weight: .regular)'
     count: 1
