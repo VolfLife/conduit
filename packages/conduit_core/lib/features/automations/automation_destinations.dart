@@ -21,8 +21,7 @@ List<Folder> automationFolderOptions(Iterable<Folder> folders) => [
 /// scheduler.
 bool automationModelSelectable(Model model) =>
     !model.isHidden &&
-    !isLocallyMintedDirectModel(model) &&
-    !isHermesModel(model);
+    !isLocallyMintedDirectModel(model);
 
 /// What Conduit can tell, from the channel list alone, about whether a task
 /// may post to a channel.

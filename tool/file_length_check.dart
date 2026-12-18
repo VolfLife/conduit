@@ -20,9 +20,6 @@ const _extensions = {'.dart', '.swift', '.rs', '.kt'};
 const _skippedPrefixes = [
   'lib/l10n/',
   'third_party/',
-  'openwebui-src/',
-  'librechat-src/',
-  'hermes-src/',
 ];
 const _generatedSuffixes = [
   '.g.dart',

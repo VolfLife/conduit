@@ -37,7 +37,6 @@ jobs:
       daemon_platform: ${{ steps.diff.outputs.daemon_platform }}
       web_safety: ${{ steps.diff.outputs.web_safety }}
       localization: ${{ steps.diff.outputs.localization }}
-      server_plugins: ${{ steps.diff.outputs.server_plugins }}
       relay: ${{ steps.diff.outputs.relay }}
       swift: ${{ steps.diff.outputs.swift }}
       protocol_swift: ${{ steps.diff.outputs.protocol_swift }}
@@ -82,7 +81,6 @@ jobs:
             echo "daemon_platform=$(touches apps/daemon third_party .gitmodules pubspec.yaml pubspec.lock .github/actions/sqlite3-library)"
             echo "web_safety=$(touches packages lib ':(exclude)lib/l10n' ios/Runner third_party .gitmodules pubspec.yaml pubspec.lock tool/check_package_boundaries.dart)"
             echo "localization=$(touches lib/l10n ios/ConduitStrings packages/conduit_core/lib/l10n tool/verify_arb_descriptions.dart tool/validate_arb_locales.dart tool/generate_ios_strings.dart tool/generate_core_strings.dart tool/src/arb_messages.dart l10n.yaml)"
-            echo "server_plugins=$(touches server-plugins push assets/server_plugins)"
             echo "relay=$(touches relay push)"
             echo "swift=$(touches ios/ConduitPushCore push)"
             echo "protocol_swift=$(touches ios/ConduitProtocol packages/conduit_protocol)"
@@ -129,9 +127,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 0 }}
-      # Building needs only the path dependencies under third_party/;
-      # openwebui-src/ and hermes-src/ are reference sources, a few hundred
-      # MB that no step reads. They fetch while Flutter installs.
+      # Building needs only the path dependencies under third_party/.
       - parallel:
           - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
             with:
@@ -624,31 +620,6 @@ jobs:
       - name: Enforce native screen styling
         if: ${{ !cancelled() }}
         run: dart tool/native_styling_lint.dart --base-ref "${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}"
-
-  # The Python half of push notifications: the shared Web Push library, the
-  # Open WebUI function and the Hermes plugin. Uses the runner's Python.
-  server-plugins:
-    name: Push server plugins
-    needs: changes
-    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.changes.outputs.server_plugins != 'false' || needs.changes.outputs.full == 'true') }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - name: Install test dependencies
-        run: |
-          python3 -m venv .venv
-          .venv/bin/pip install -r server-plugins/requirements-test.txt
-      - name: Check test vectors are up to date
-        run: .venv/bin/python push/test-vectors/generate.py --check
-      - name: Check the Open WebUI function is up to date
-        run: .venv/bin/python server-plugins/openwebui/build.py --check
-      - name: Check the Hermes plugin's copy of the shared library is up to date
-        run: .venv/bin/python server-plugins/hermes/sync.py --check
-      - name: Test
-        working-directory: server-plugins
-        run: ../.venv/bin/python -m pytest -q
 
   # The push relay: a stateless Rust service that turns Web Push into APNs
   # and FCM. Uses the runner's rustup; its tests read push/test-vectors/.

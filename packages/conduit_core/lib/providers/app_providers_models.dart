@@ -2,30 +2,6 @@ part of 'app_providers.dart';
 
 // Model providers
 @visibleForTesting
-List<Model> appendHermesModelIfUsable(
-  List<Model> models, {
-  required bool hermesUsable,
-  bool allowSyntheticHermesModel = true,
-  List<Model> hermesModels = const [],
-  String? hermesConnectionName,
-}) {
-  final directModels = models.where(isLocallyMintedDirectModel);
-  final libreChatModels = models.where(isLibreChatModel);
-  final safeModels = sanitizeRemoteLibreChatModels(
-    sanitizeRemoteHermesModels(sanitizeRemoteDirectModels(models)),
-  );
-  return hermesUsable
-      ? <Model>[
-          ...safeModels,
-          ...directModels,
-          ...libreChatModels,
-          if (allowSyntheticHermesModel)
-            hermesSyntheticModel(name: hermesConnectionName),
-          ...hermesModels,
-        ]
-      : <Model>[...safeModels, ...directModels, ...libreChatModels];
-}
-
 bool _sameModelCacheOwnership(
   OpenWebUiCacheOwnershipSnapshot? previous,
   OpenWebUiCacheOwnershipSnapshot next,
@@ -43,9 +19,9 @@ bool _sameModelCacheOwnership(
 
 String _modelBackendForDiagnostics(Model? model) {
   if (model == null) return 'none';
-  if (isLocallyMintedDirectModel(model)) return 'direct';
-  if (isHermesModel(model)) return 'hermes';
-  if (isLibreChatModel(model)) return 'librechat';
+  // Direct models are always available
+  if (model.backend == ModelBackend.direct) return 'direct';
+  // All other models use Open WebUI backend
   return 'openwebui';
 }
 

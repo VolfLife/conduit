@@ -1,4 +1,4 @@
-# Verified production-main baseline at e47756206: 503 entries, 596 occurrences.
+# Verified production-main baseline (Direct-only). This list only shrinks.
 # Generated .g.dart, .freezed.dart and l10n Dart are generator-owned.
 version: 1
 exceptions:
@@ -482,36 +482,6 @@ exceptions:
     owner: chat
     reason: "Existing use awaiting migration to the platform UI seam"
     removal: platform-ui-migration
-  - path: lib/features/chat/widgets/openwebui_chat_settings_sheet.dart
-    package: "package:cupertino_ui/cupertino_ui.dart"
-    count: 1
-    owner: chat
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/chat/widgets/openwebui_chat_settings_sheet.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: chat
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/chat/widgets/openwebui_prompt_overlay.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: chat
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/chat/widgets/openwebui_task_list.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: chat
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/chat/widgets/openwebui_task_list.dart
-    symbol: "ExpansionTile"
-    count: 1
-    owner: chat
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
   - path: lib/features/chat/widgets/personal_valves_sheet.dart
     package: "package:cupertino_ui/cupertino_ui.dart"
     count: 1
@@ -543,12 +513,6 @@ exceptions:
     reason: "Existing use awaiting migration to the platform UI seam"
     removal: platform-ui-migration
   - path: lib/features/chat/widgets/skill_suggestion_overlay.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: chat
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/chat/widgets/sources/openwebui_sources.dart
     package: "package:material_ui/material_ui.dart"
     count: 1
     owner: chat
@@ -690,108 +654,6 @@ exceptions:
     package: "package:material_ui/material_ui.dart"
     count: 1
     owner: direct-connections
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/views/hermes_dashboard_auth_page.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/views/hermes_dashboard_auth_page.dart
-    symbol: "CircularProgressIndicator"
-    count: 4
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/views/hermes_desktop_connection_section.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/views/hermes_settings_page.dart
-    package: "package:cupertino_ui/cupertino_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/views/hermes_settings_sections.dart
-    package: "package:cupertino_ui/cupertino_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/views/hermes_settings_sections.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/widgets/hermes_approval_card.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/widgets/hermes_bot_avatar.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/widgets/hermes_bot_tile.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/widgets/hermes_decision_card.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/widgets/hermes_job_editor.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/widgets/hermes_jobs_sheet.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/widgets/hermes_message_interactions.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/widgets/hermes_session_tile.dart
-    package: "package:cupertino_ui/cupertino_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/widgets/hermes_session_tile.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/widgets/hermes_sessions_tab.dart
-    package: "package:cupertino_ui/cupertino_ui.dart"
-    count: 1
-    owner: hermes
-    reason: "Existing use awaiting migration to the platform UI seam"
-    removal: platform-ui-migration
-  - path: lib/features/hermes/widgets/hermes_sessions_tab.dart
-    package: "package:material_ui/material_ui.dart"
-    count: 1
-    owner: hermes
     reason: "Existing use awaiting migration to the platform UI seam"
     removal: platform-ui-migration
   - path: lib/features/navigation/controllers/sidebar_tab_behavior.dart

@@ -72,6 +72,50 @@ def rfc8291() -> dict:
 DEBUG_SID = wp.b64u_encode(b"conduit-debug-v1")
 
 
+def direct_payload(
+    kind,
+    *,
+    ids,
+    title,
+    body,
+    dedup_key,
+    group=None,
+    author=None,
+    nonce=None,
+    ts=TS,
+):
+    """A cp/1 payload for a Direct connection, built without a server backend.
+
+    The payload shape matches what any Conduit push sender produces; only the
+    source label is Direct, since the removed server backends no longer exist.
+    """
+    payload = {
+        "v": 1,
+        "k": kind,
+        "src": "direct",
+        "ids": {
+            key: str(value)
+            for key, value in ids.items()
+            if key in cp.ID_KEYS and value is not None
+        },
+        "t": cp.clip(title, cp.TITLE_LIMIT),
+        "b": (
+            ""
+            if kind in ("waiting", "cron_failed")
+            else cp.clip(cp.clean_text(body), cp.BODY_LIMIT)
+        ),
+        "ts": int(ts),
+        "dk": dedup_key,
+    }
+    if group:
+        payload["g"] = group
+    if author:
+        payload["a"] = cp.clip(author, cp.AUTHOR_LIMIT)
+    if nonce:
+        payload["n"] = nonce
+    return payload
+
+
 def _case(name, sid_label, scope, payload_obj, *, sid=None, keys=None):
     ua_private, ua_public = _keypair(f"{keys or name}:ua")
     auth = _seed(f"{keys or name}:auth", 16)
@@ -102,144 +146,128 @@ def _case(name, sid_label, scope, payload_obj, *, sid=None, keys=None):
 def cp1() -> dict:
     cases = [
         _case(
-            "owui_reply",
-            "owui_reply",
-            "owui:acct-1",
-            cp.build(
-                "reply", "owui",
+            "direct_reply",
+            "direct_reply",
+            "direct:acct-1",
+            direct_payload(
+                "reply",
                 ids={"chat": "4f1c2a7e", "msg": "b9d0e3f1"},
                 title="Trip ideas",
                 body="<details type=\"reasoning\">\n<summary>Thought</summary>\n> hmm\n</details>\n"
                 "Here are **three** routes along the [coast](https://example.com):",
-                dedup_key="chat:4f1c2a7e:b9d0e3f1", group="chat:4f1c2a7e", ts=TS,
+                dedup_key="chat:4f1c2a7e:b9d0e3f1",
+                group="chat:4f1c2a7e",
             ),
         ),
         _case(
-            "owui_reply_failed",
-            "owui_reply",
-            "owui:acct-1",
-            cp.build(
-                "reply_failed", "owui",
+            "direct_reply_failed",
+            "direct_reply",
+            "direct:acct-1",
+            direct_payload(
+                "reply_failed",
                 ids={"chat": "4f1c2a7e", "msg": "c0ffee00"},
-                title="Trip ideas", body="",
-                dedup_key="chat:4f1c2a7e:c0ffee00", group="chat:4f1c2a7e", ts=TS,
+                title="Trip ideas",
+                body="",
+                dedup_key="chat:4f1c2a7e:c0ffee00",
+                group="chat:4f1c2a7e",
             ),
         ),
         _case(
-            "owui_channel_unicode",
-            "owui_channel",
-            "owui:acct-2",
-            cp.build(
-                "channel", "owui",
+            "direct_channel_unicode",
+            "direct_channel",
+            "direct:acct-2",
+            direct_payload(
+                "channel",
                 ids={"channel": "ch-9", "msg": "m-42"},
-                title="#général", body="Réunion à 15 h 🗓️ — 会议改到下午三点",
-                author="Zoë 🦊", dedup_key="channel:ch-9:m-42", group="channel:ch-9", ts=TS,
+                title="#général",
+                body="Réunion à 15 h 🗓️ — 会议改到下午三点",
+                author="Zoë 🦊",
+                dedup_key="channel:ch-9:m-42",
+                group="channel:ch-9",
             ),
         ),
         _case(
-            "owui_channel_thread",
-            "owui_channel",
-            "owui:acct-2",
-            cp.build(
-                "channel", "owui",
+            "direct_channel_thread",
+            "direct_channel",
+            "direct:acct-2",
+            direct_payload(
+                "channel",
                 ids={"channel": "ch-9", "msg": "m-43", "thread": "m-40"},
-                title="#général", body="Count me in",
-                author="Zoë 🦊", dedup_key="channel:ch-9:m-43", group="channel:ch-9", ts=TS,
+                title="#général",
+                body="Count me in",
+                author="Zoë 🦊",
+                dedup_key="channel:ch-9:m-43",
+                group="channel:ch-9",
             ),
         ),
+        # The device writes the start time from ids.start, in nanoseconds.
         _case(
-            "hermes_reply",
-            "hermes",
-            "hermes:5d3e8c1a-0b7f-4c2e-9a6d-1f2e3d4c5b6a",
-            cp.build(
-                "reply", "hermes",
-                ids={"session": "20261010_101500_ab12cd", "turn": "t-7"},
-                title="Refactor plan", body="Done. I split the parser into three modules and the tests pass.",
-                dedup_key="hermes:20261010_101500_ab12cd:t-7",
-                group="hermes:20261010_101500_ab12cd", ts=TS,
-            ),
-        ),
-        _case(
-            "hermes_cron",
-            "hermes",
-            "hermes:5d3e8c1a-0b7f-4c2e-9a6d-1f2e3d4c5b6a",
-            cp.build(
-                "cron", "hermes",
-                ids={"job": "a1b2c3d4e5f6", "run": "1760000000"},
-                title="Morning briefing", body="3 new issues, 1 failing build on main.",
-                dedup_key="cron:a1b2c3d4e5f6:1760000000", group="cron:a1b2c3d4e5f6", ts=TS,
-            ),
-        ),
-        # The device writes the start time from ids.start, in nanoseconds as Open WebUI stores it.
-        _case(
-            "owui_calendar",
-            "owui_calendar",
-            "owui:acct-1",
-            cp.build(
-                "calendar", "owui",
+            "direct_calendar",
+            "direct_calendar",
+            "direct:acct-1",
+            direct_payload(
+                "calendar",
                 ids={"event": "e5a9c1d0", "start": 1760003600000000000},
-                title="Design review", body="",
-                dedup_key="calendar:e5a9c1d0:1760003600000000000", group="calendar:e5a9c1d0", ts=TS,
+                title="Design review",
+                body="",
+                dedup_key="calendar:e5a9c1d0:1760003600000000000",
+                group="calendar:e5a9c1d0",
             ),
         ),
         # A failed run carries the task's name only: the builder drops any body.
         _case(
-            "owui_cron_failed",
-            "owui_cron_failed",
-            "owui:acct-1",
-            cp.build(
-                "cron_failed", "owui",
+            "direct_cron_failed",
+            "direct_cron_failed",
+            "direct:acct-1",
+            direct_payload(
+                "cron_failed",
                 ids={"job": "7c4e2b9a", "run": "d1f0a3b6"},
-                title="Weekly report", body="",
-                dedup_key="cron:7c4e2b9a:d1f0a3b6", group="cron:7c4e2b9a", ts=TS,
+                title="Weekly report",
+                body="",
+                dedup_key="cron:7c4e2b9a:d1f0a3b6",
+                group="cron:7c4e2b9a",
             ),
         ),
         # Encrypted to the debug subscription (the `test` case's keys), so a Debug build decrypts it
         # where the notification service extension runs: a device, not the simulator.
         _case(
-            "hermes_waiting",
-            "debug",
-            "hermes:5d3e8c1a-0b7f-4c2e-9a6d-1f2e3d4c5b6a",
-            cp.build(
-                "waiting", "hermes",
-                ids={"session": "20261010_101500_ab12cd"},
-                title="Refactor plan", body="",
-                dedup_key="hermes:20261010_101500_ab12cd:waiting:9f8e7d6c",
-                group="hermes:20261010_101500_ab12cd", ts=TS,
-            ),
-            sid=DEBUG_SID,
-            keys="test",
-        ),
-        _case(
             "test",
             "debug",
-            "owui:acct-1",
-            cp.build(
-                "test", "owui", ids={}, title="", body="",
-                dedup_key="test:Nn3wq0Xk", nonce="Nn3wq0Xk", ts=TS,
+            "direct:acct-1",
+            direct_payload(
+                "test",
+                ids={},
+                title="",
+                body="",
+                dedup_key="test:Nn3wq0Xk",
+                nonce="Nn3wq0Xk",
             ),
             sid=DEBUG_SID,
         ),
         _case(
             "middle_bucket",
-            "owui_reply",
-            "owui:acct-1",
-            cp.build(
-                "reply", "owui",
+            "direct_reply",
+            "direct:acct-1",
+            direct_payload(
+                "reply",
                 ids={"chat": "4f1c2a7e", "msg": "d00dfeed"},
-                title="Long title " * 9, body="会议" * 100,
-                dedup_key="chat:4f1c2a7e:d00dfeed", group="chat:4f1c2a7e", ts=TS,
+                title="Long title " * 9,
+                body="会议" * 100,
+                dedup_key="chat:4f1c2a7e:d00dfeed",
+                group="chat:4f1c2a7e",
             ),
         ),
         _case(
             "largest_bucket",
-            "owui_reply",
-            "owui:acct-1",
-            cp.build(
-                "reply", "owui",
+            "direct_reply",
+            "direct:acct-1",
+            direct_payload(
+                "reply",
                 ids={"chat": "c" * 36, "msg": "m" * 36},
-                title="🦊" * 120, body="会议" * 150,
-                dedup_key="chat:%s:%s" % ("c" * 36, "m" * 36), group="chat:" + "c" * 36, ts=TS,
+                title="🦊" * 120,
+                body="会议" * 150,
+                dedup_key="chat:%s:%s" % ("c" * 36, "m" * 36),
+                group="chat:" + "c" * 36,
             ),
         ),
     ]
@@ -258,9 +286,9 @@ def cp1() -> dict:
         "cases": cases,
         "reject": _rejects(),
         "payload_reject": [
-            {"name": "version_2", "plaintext": '{"v":2,"k":"reply","src":"owui","ids":{},"t":"","b":"","ts":1,"dk":"x"}'},
-            {"name": "unknown_kind", "plaintext": '{"v":1,"k":"poke","src":"owui","ids":{},"t":"","b":"","ts":1,"dk":"x"}'},
-            {"name": "missing_dk", "plaintext": '{"v":1,"k":"reply","src":"owui","ids":{},"t":"","b":"","ts":1}'},
+            {"name": "version_2", "plaintext": '{"v":2,"k":"reply","src":"direct","ids":{},"t":"","b":"","ts":1,"dk":"x"}'},
+            {"name": "unknown_kind", "plaintext": '{"v":1,"k":"poke","src":"direct","ids":{},"t":"","b":"","ts":1,"dk":"x"}'},
+            {"name": "missing_dk", "plaintext": '{"v":1,"k":"reply","src":"direct","ids":{},"t":"","b":"","ts":1}'},
             {"name": "not_an_object", "plaintext": '["v",1]'},
             {"name": "not_json", "plaintext": "hello"},
         ],

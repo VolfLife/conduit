@@ -3,7 +3,6 @@ import 'package:riverpod/riverpod.dart';
 import 'package:conduit_core/auth/auth_state_manager.dart';
 import 'package:conduit_core/auth/browser_sign_in/browser_sign_in_failure.dart';
 import 'package:conduit_core/auth/browser_sign_in/browser_sign_in_service.dart';
-import 'package:conduit_core/auth/openwebui_two_step.dart';
 
 import 'package:conduit_core/models/browser_sign_in_config.dart';
 import 'package:conduit_core/models/user.dart';

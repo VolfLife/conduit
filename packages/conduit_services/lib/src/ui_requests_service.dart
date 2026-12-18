@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
-import 'package:conduit_core/features/librechat/services/librechat_pause_controller.dart';
+
 import 'package:conduit_core/ports/ui_request_port.dart';
 import 'package:conduit_protocol/conduit_protocol.dart';
 import 'package:uuid/uuid.dart';

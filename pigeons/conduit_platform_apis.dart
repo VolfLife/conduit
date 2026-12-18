@@ -1404,7 +1404,7 @@ class PlatformNativeDrawerShown {
   String? destination;
 
   /// The sidebar's destinations besides its chats, in its order, by the
-  /// core's tab rule: `hermes`, `notes`, `terminal`, `channels`.
+  /// core's tab rule: `notes`, `terminal`, `channels`.
   List<String> destinations;
 
   /// The histories the sidebar has, in its order: `chats` and `hermes`
@@ -1562,7 +1562,7 @@ abstract class NativeDrawerFlutterApi {
   /// leaves that list's archived chats as they are, and sets them back after.
   void archivedShown(bool shown);
 
-  /// The drawer's switcher picked [history], `chats` or `hermes`: the
+  /// The drawer's switcher picked [history], `chats`: the
   /// sidebar shows it from now on, in the drawer and without it.
   void historySelected(String history);
 }
@@ -2179,7 +2179,7 @@ abstract class PccFlutterApi {
 
 /// One end-to-end-encrypted push subscription: a P-256 key pair and auth
 /// secret kept by the platform (Keychain on iOS, Keystore-wrapped on Android),
-/// for one Open WebUI account or Hermes connection. See docs/push/PROTOCOL.md.
+/// for one Direct connection. See docs/push/PROTOCOL.md.
 class PlatformPushSubscription {
   PlatformPushSubscription({
     required this.sid,
@@ -2194,7 +2194,7 @@ class PlatformPushSubscription {
   /// 16 random bytes, base64url. Names the key pair in every push.
   String sid;
 
-  /// `owui:<accountId>` or `hermes:<connectionId>`.
+  /// `direct:<connectionId>`.
   String scope;
 
   /// Uncompressed P-256 public key, base64url.

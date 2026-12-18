@@ -5,9 +5,6 @@ inheritance: true
 reviews:
   path_filters:
     # Reference sources and vendored code: not ours to review.
-    - "!openwebui-src/**"
-    - "!hermes-src/**"
-    - "!librechat-src/**"
     - "!third_party/**"
     - "!desktop/vendor/**"
     # Generated: Riverpod, Freezed, JSON, Drift, Pigeon, and localization
