@@ -1,7 +1,6 @@
 export 'package:conduit_core/features/direct_connections/models/direct_completion.dart';
 export 'package:conduit_core/features/direct_connections/models/direct_connection_profile.dart';
 export 'package:conduit_core/features/direct_connections/models/direct_remote_model.dart';
-export 'package:conduit_core/features/direct_connections/models/openwebui_direct_connection.dart';
 export 'package:conduit_core/features/direct_connections/providers/direct_connection_providers.dart';
 export 'package:conduit_core/features/direct_connections/services/direct_connection_profile_store.dart';
 export 'package:conduit_core/features/direct_connections/services/direct_adapter_helpers.dart';
@@ -15,7 +14,5 @@ export 'package:conduit_core/features/direct_connections/services/direct_provide
 export 'package:conduit_core/features/direct_connections/services/direct_run_registry.dart';
 export 'package:conduit_core/features/direct_connections/services/ollama_adapter.dart';
 export 'package:conduit_core/features/direct_connections/services/ollama_stream_parser.dart';
-export 'package:conduit_core/features/direct_connections/services/openwebui_direct_connection_store.dart';
-export 'package:conduit_core/features/direct_connections/services/openwebui_direct_completion_relay.dart';
 export 'package:conduit_core/features/direct_connections/services/openai_compatible_adapter.dart';
 export 'package:conduit_core/features/direct_connections/services/openrouter_file_annotations.dart';
