@@ -328,13 +328,6 @@ jobs:
           xcodebuild -version
           df -h / | tail -1
 
-      # An Xcode older than 27 (macOS 26 SDK) builds the Apple models engine
-      # without its macOS 27 parts (apple_models.sh sdk-gaps). The run says
-      # which, as an annotation and in its summary, so a release built here
-      # is never missing them silently.
-      - name: Name what this Xcode's SDK leaves out
-        run: desktop/packaging/macos/apple_models.sh sdk-gaps --github
-
       # Only the third_party/ submodules: the pub workspace resolves the
       # mobile app's path dependencies too.
       - name: Fetch third_party submodules
